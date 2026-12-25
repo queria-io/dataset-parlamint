@@ -16,4 +16,5 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run python -c "import main; main.fetch(['LV', 'ES-PV'])"
-      - run: uv run dbt build --profiles-dir ci --vars '{sample: true}'
+      - run: |
+          uv run dbt build --profiles-dir ci --vars '{sample: true}'
