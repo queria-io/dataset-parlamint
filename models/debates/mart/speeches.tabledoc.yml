@@ -1,0 +1,221 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 議会の発言
+  en: Speeches in parliament
+description:
+  ja: |-
+    29 の議会の発言です。1 行が 1 発言で、発言者・政党・話題と本文を持ちます。
+
+    - 国どうしで話題を比べるときは、発言の数より `word_count` の割合が向いています。議長の短い進行の発言が多い議会があるためです
+    - 期間は議会ごとに違います。比べるときは `date` で同じ期間に絞ります
+    - 話題は機械の判定なので、1 件ずつでは誤りがあります
+  en: |-
+    Speeches from 29 parliaments. One row is one speech, with the speaker, party, topic and full text.
+
+    - To compare topics between countries, use shares of `word_count` rather than counts of speeches. Some parliaments have many short procedural remarks by the chair
+    - Periods differ by parliament. Filter `date` to the same period before comparing
+    - Topics are assigned automatically, so individual speeches can be wrong
+primary_key: [speech_id]
+sources: [parlamint]
+columns:
+  - name: speech_id
+    title:
+      ja: 発言 ID
+      en: Speech ID
+    description:
+      ja: "ParlaMint が付ける ID"
+      en: "ID assigned by ParlaMint"
+  - name: meeting_id
+    title:
+      ja: 会議 ID
+      en: Meeting ID
+    description:
+      ja: "debates.meetings と結合できる。1 日の会議か、その一部"
+      en: "Joins with debates.meetings. A day of sittings or part of one"
+  - name: parliament_code
+    title:
+      ja: 議会のコード
+      en: Parliament code
+    description:
+      ja: "国の 2 文字のコード。スペインの自治州の議会は ES-CT（カタルーニャ）・ES-GA（ガリシア）・ES-PV（バスク）"
+      en: "Two-letter country code. Regional parliaments in Spain are ES-CT (Catalonia), ES-GA (Galicia) and ES-PV (Basque Country)"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: "ISO 3166-1 の 2 文字。自治州の議会は ES"
+      en: "ISO 3166-1 alpha-2. Regional parliaments have ES"
+    dimension: categorical
+  - name: date
+    title:
+      ja: 日付
+      en: Date
+    description:
+      ja: "会議の日"
+      en: "Date of the meeting"
+  - name: chamber
+    title:
+      ja: 議院
+      en: Chamber
+    description:
+      ja: "Lower house（下院）・Upper house（上院）・Unicameralism（一院制）・Committee（委員会）"
+      en: "Lower house, Upper house, Unicameralism (single chamber) or Committee"
+    dimension: categorical
+  - name: term
+    title:
+      ja: 議会の期
+      en: Term
+    description:
+      ja: "書き方は議会ごとに違う"
+      en: "Written differently by each parliament"
+  - name: session
+    title:
+      ja: 会期
+      en: Session
+    description:
+      ja: "書き方は議会ごとに違う。無い議会は NULL"
+      en: "Written differently by each parliament. NULL where not given"
+  - name: meeting
+    title:
+      ja: 会議
+      en: Meeting
+    description:
+      ja: "書き方は議会ごとに違う。無い議会は NULL"
+      en: "Written differently by each parliament. NULL where not given"
+  - name: sitting
+    title:
+      ja: 開議
+      en: Sitting
+    description:
+      ja: "書き方は議会ごとに違う。無い議会は NULL"
+      en: "Written differently by each parliament. NULL where not given"
+  - name: agenda
+    title:
+      ja: 議題
+      en: Agenda item
+    description:
+      ja: "無い議会は NULL"
+      en: "NULL where not given"
+  - name: speech_order
+    title:
+      ja: 発言の順番
+      en: Speech order
+    description:
+      ja: "会議の中で 1 から数える"
+      en: "Counted from 1 within the meeting"
+  - name: language
+    title:
+      ja: 言語
+      en: Language
+    description:
+      ja: "発言の言語の英語名。Multilingual は複数の言語が混ざる発言"
+      en: "English name of the language spoken. Multilingual means more than one language in the speech"
+    dimension: categorical
+  - name: speaker_id
+    title:
+      ja: 発言者 ID
+      en: Speaker ID
+    description:
+      ja: "議会の中だけで一意"
+      en: "Unique only within a parliament"
+  - name: speaker_name
+    title:
+      ja: 発言者名
+      en: Speaker name
+    description:
+      ja: "「姓, 名」の形。発言者が分からない発言は NULL"
+      en: "Surname first. NULL when the speaker is unknown"
+  - name: speaker_gender
+    title:
+      ja: 発言者の性別
+      en: Speaker gender
+    description:
+      ja: "配布元が付けた値。M・F・U（不明）"
+      en: "As recorded by ParlaMint: M, F or U (unknown)"
+    dimension: categorical
+  - name: speaker_birth_year
+    title:
+      ja: 発言者の生年
+      en: Speaker birth year
+  - name: speaker_role
+    title:
+      ja: 発言者の役割
+      en: Speaker role
+    description:
+      ja: "Chairperson（議長）・Regular（議員など）・Guest（議員でない人）"
+      en: "Chairperson, Regular or Guest"
+    dimension: categorical
+  - name: is_member
+    title:
+      ja: 議員か
+      en: Is a member
+  - name: is_minister
+    title:
+      ja: 大臣か
+      en: Is a minister
+    description:
+      ja: "発言した日に大臣だったか"
+      en: "Whether the speaker was a minister on that day"
+  - name: party
+    title:
+      ja: 政党・会派の略称
+      en: Party abbreviation
+    description:
+      ja: "発言した日の所属"
+      en: "Affiliation on that day"
+    dimension: categorical
+  - name: party_name
+    title:
+      ja: 政党・会派の名前
+      en: Party name
+    description:
+      ja: "元の言語か英語"
+      en: "In the original language or English"
+    dimension: categorical
+  - name: party_status
+    title:
+      ja: 連立与党か野党か
+      en: Coalition or opposition
+    description:
+      ja: "Coalition（連立与党）・Opposition（野党）。記録の無い議会や日は NULL。英国の単独政権の与党も NULL"
+      en: "Coalition or Opposition. NULL where not recorded, including single-party governments in the United Kingdom"
+    dimension: categorical
+  - name: party_orientation
+    title:
+      ja: 政党の左右の立場
+      en: Party orientation
+    description:
+      ja: "Wikipedia の記述から配布元が付けた値。Left・Centre-right など"
+      en: "Assigned by ParlaMint from Wikipedia, such as Left or Centre-right"
+    dimension: categorical
+  - name: topic
+    title:
+      ja: 話題
+      en: Topic
+    description:
+      ja: "配布元の機械判定。21 の政策分野と、Other（手続きなど）、Mix（判定の確信度が低い）"
+      en: "Assigned automatically by ParlaMint: 21 policy areas, Other (such as procedure) or Mix (low confidence)"
+    dimension: categorical
+  - name: speech
+    title:
+      ja: 発言
+      en: Speech
+    description:
+      ja: "元の言語の本文"
+      en: "Full text in the original language"
+  - name: word_count
+    title:
+      ja: 語数
+      en: Word count
+    description:
+      ja: "空白で区切った数。言語によって 1 語の長さが違う"
+      en: "Number of words separated by spaces. Word length differs between languages"
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: "議会の会議録。会議のページが無い議会は、議会のサイトのトップページなど"
+      en: "Minutes published by the parliament. Some parliaments only have a general page"

@@ -1,0 +1,75 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 議会の会議
+  en: Parliament meetings
+description:
+  ja: |-
+    発言が属する会議です。1 行が 1 会議です。
+  en: |-
+    Meetings that the speeches belong to. One row is one meeting.
+primary_key: [meeting_id]
+sources: [parlamint]
+columns:
+  - name: meeting_id
+    title:
+      ja: 会議 ID
+      en: Meeting ID
+    description:
+      ja: "debates.meetings と結合できる。1 日の会議か、その一部"
+      en: "Joins with debates.meetings. A day of sittings or part of one"
+  - name: parliament_code
+    title:
+      ja: 議会のコード
+      en: Parliament code
+    description:
+      ja: "国の 2 文字のコード。スペインの自治州の議会は ES-CT（カタルーニャ）・ES-GA（ガリシア）・ES-PV（バスク）"
+      en: "Two-letter country code. Regional parliaments in Spain are ES-CT (Catalonia), ES-GA (Galicia) and ES-PV (Basque Country)"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: "ISO 3166-1 の 2 文字。自治州の議会は ES"
+      en: "ISO 3166-1 alpha-2. Regional parliaments have ES"
+    dimension: categorical
+  - name: date
+    title:
+      ja: 日付
+      en: Date
+    description:
+      ja: "会議の日"
+      en: "Date of the meeting"
+  - name: chamber
+    title:
+      ja: 議院
+      en: Chamber
+    description:
+      ja: "Lower house（下院）・Upper house（上院）・Unicameralism（一院制）・Committee（委員会）"
+      en: "Lower house, Upper house, Unicameralism (single chamber) or Committee"
+    dimension: categorical
+  - name: term
+    title:
+      ja: 議会の期
+      en: Term
+    description:
+      ja: "書き方は議会ごとに違う"
+      en: "Written differently by each parliament"
+  - name: speech_count
+    title:
+      ja: 発言の数
+      en: Number of speeches
+  - name: word_count
+    title:
+      ja: 語数
+      en: Word count
+    description:
+      ja: "空白で区切った数。言語によって 1 語の長さが違う"
+      en: "Number of words separated by spaces. Word length differs between languages"
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: "議会の会議録。会議のページが無い議会は、議会のサイトのトップページなど"
+      en: "Minutes published by the parliament. Some parliaments only have a general page"
