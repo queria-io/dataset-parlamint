@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 収録した議会
+  en: Parliaments included
+description:
+  ja: |-
+    議会ごとの収録の期間と件数です。1 行が 1 議会です。国の議会が 26、スペインの自治州の議会が 3 あります。
+  en: |-
+    Period and number of speeches for each parliament. One row is one parliament: 26 national parliaments and 3 regional parliaments in Spain.
+primary_key: [parliament_code]
+sources: [parlamint]
+columns:
+  - name: parliament_code
+    title:
+      ja: 議会のコード
+      en: Parliament code
+    description:
+      ja: "国の 2 文字のコード。スペインの自治州の議会は ES-CT（カタルーニャ）・ES-GA（ガリシア）・ES-PV（バスク）"
+      en: "Two-letter country code. Regional parliaments in Spain are ES-CT (Catalonia), ES-GA (Galicia) and ES-PV (Basque Country)"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: "ISO 3166-1 の 2 文字。自治州の議会は ES"
+      en: "ISO 3166-1 alpha-2. Regional parliaments have ES"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Country or region name
+    description:
+      ja: "英語の名前"
+      en: "In English"
+    dimension: categorical
+  - name: first_date
+    title:
+      ja: 最初の日
+      en: First date
+  - name: last_date
+    title:
+      ja: 最後の日
+      en: Last date
+  - name: meeting_count
+    title:
+      ja: 会議の数
+      en: Number of meetings
+  - name: speech_count
+    title:
+      ja: 発言の数
+      en: Number of speeches
+  - name: word_count
+    title:
+      ja: 語数
+      en: Word count
+    description:
+      ja: "空白で区切った数。言語によって 1 語の長さが違う"
+      en: "Number of words separated by spaces. Word length differs between languages"
+  - name: file_url
+    title:
+      ja: 配布ファイル
+      en: Source file
+    description:
+      ja: "取得したファイルの URL"
+      en: "URL of the file retrieved"

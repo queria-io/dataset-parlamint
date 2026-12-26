@@ -1,0 +1,30 @@
+{# 値の無い列は「-」で入っているので NULL にする #}
+
+select
+    "ID" as speech_id,
+    "Text_ID" as meeting_id,
+    parliament_code,
+    cast("Date" as date) as date,
+    nullif("Body", '-') as chamber,
+    nullif("Term", '-') as term,
+    nullif("Session", '-') as session,
+    nullif("Meeting", '-') as meeting,
+    nullif("Sitting", '-') as sitting,
+    nullif("Agenda", '-') as agenda,
+    cast("Order" as integer) as speech_order,
+    nullif("Lang", '-') as language,
+    nullif("Speaker_ID", '-') as speaker_id,
+    nullif("Speaker_name", '-') as speaker_name,
+    nullif("Speaker_gender", '-') as speaker_gender,
+    try_cast("Speaker_birth" as integer) as speaker_birth_year,
+    nullif("Speaker_role", '-') as speaker_role,
+    case "Speaker_MP" when 'MP' then true when 'notMP' then false end as is_member,
+    case "Speaker_minister" when 'Minister' then true when 'notMinister' then false end as is_minister,
+    nullif("Speaker_party", '-') as party,
+    nullif("Speaker_party_name", '-') as party_name,
+    nullif("Party_status", '-') as party_status,
+    nullif("Party_orientation", '-') as party_orientation,
+    nullif("Topic", '-') as topic,
+    "Text" as speech,
+    len(string_split_regex(trim("Text"), '\s+')) as word_count
+from {{ ref('raw_speeches') }}
