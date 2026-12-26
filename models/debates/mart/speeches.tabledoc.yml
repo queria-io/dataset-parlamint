@@ -96,8 +96,8 @@ columns:
       ja: 議題
       en: Agenda item
     description:
-      ja: "無い議会は NULL"
-      en: "NULL where not given"
+      ja: "ParlaMint 5.0 では、どの議会にも値が無い（すべて NULL）"
+      en: "Empty for every parliament in ParlaMint 5.0 (all NULL)"
   - name: speech_order
     title:
       ja: 発言の順番
