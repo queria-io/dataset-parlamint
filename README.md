@@ -34,3 +34,7 @@ ORDER BY 2 DESC
 
 - Erjavec, Tomaž; et al. 2025. Multilingual comparable corpora of parliamentary debates ParlaMint 5.0. Slovenian language resource repository CLARIN.SI. http://hdl.handle.net/11356/2004
 - ライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。列の名前と型を変え、出典の URL と語数を追加しています
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
