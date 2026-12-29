@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: debates.speeches
 title:
   ja: 議会の発言
   en: Speeches in parliament

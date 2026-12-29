@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: debates.meetings
 title:
   ja: 議会の会議
   en: Parliament meetings
