@@ -1,0 +1,97 @@
+{
+  "name": "parlamint",
+  "title": {
+    "ja": "ParlaMint 欧州の議会の発言",
+    "en": "ParlaMint Parliamentary Debates"
+  },
+  "description": {
+    "ja": "英国・フランス・イタリア・スペインなど、欧州の 29 の議会の発言 807 万件です。発言の本文に、発言者・政党・与党か野党か・話題（保健、防衛、教育など 21 の政策分野）が付いていて、どの議会も同じ列で比べられます。期間は議会ごとに違い、多くは 2015 年から 2022 年までです。\n\n本文は元の言語です。話題は配布元の機械判定です。ドイツの議会は入っていません。\n\n出典：ParlaMint 5.0（CLARIN ERIC、http://hdl.handle.net/11356/2004、CC BY 4.0）を加工して作成",
+    "en": "8.07 million speeches from 29 European parliaments, including the United Kingdom, France, Italy and Spain. Each speech has its full text, speaker, party, coalition or opposition status, and topic (21 policy areas such as health, defence and education), in the same columns for every parliament. Periods differ by parliament; most run from 2015 to 2022.\n\nTexts are in the original languages. Topics were assigned automatically by ParlaMint. The German parliament is not included.\n\nSource: Created by processing ParlaMint 5.0 (CLARIN ERIC, http://hdl.handle.net/11356/2004, CC BY 4.0)"
+  },
+  "topics": {
+    "ja": [
+      "議会",
+      "議事録",
+      "会議録",
+      "政党",
+      "政策",
+      "国際比較",
+      "欧州",
+      "ParlaMint"
+    ],
+    "en": [
+      "assemblies",
+      "minutes",
+      "political parties",
+      "policy",
+      "international comparison",
+      "Europe",
+      "ParlaMint"
+    ]
+  },
+  "synonyms": [
+    "議会の発言",
+    "国会",
+    "議事録",
+    "parliament",
+    "Hansard",
+    "parliamentary debates"
+  ],
+  "language": "en",
+  "spatial_coverage": [
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "CZ",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IS",
+    "IT",
+    "LV",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RS",
+    "SE",
+    "SI",
+    "TR",
+    "UA"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "sources": [
+    {
+      "id": "parlamint",
+      "title": "Multilingual comparable corpora of parliamentary debates ParlaMint 5.0",
+      "url": "http://hdl.handle.net/11356/2004"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "clarin",
+      "title": "CLARIN ERIC",
+      "url": "https://www.clarin.eu/parlamint",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "update_frequency": "irregular",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b6eb-dc24-7931-b8fe-19aeaa0ae1c0",
+  "repository": "https://github.com/queria-io/dataset-parlamint",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
